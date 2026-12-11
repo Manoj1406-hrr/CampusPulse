@@ -3,7 +3,9 @@ import sqlite3
 
 app = Flask(__name__)
 
-DATABASE = "students.db"
+import os
+
+DATABASE = os.environ.get("DATABASE", "students.db")
 
 
 def get_db():

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPulse | Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CampusPulse</h2>
+    <p class="tagline">STUDENT MANAGEMENT</p>
+
+    <nav>
+        <a href="/" class="active">Dashboard</a>
+        <a href="#students">Students</a>
+        <a href="#register">Add Student</a>
+        <a href="/health" target="_blank">System Health</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        DevOps Mini Project<br>
+        Version 1.0.0
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your student management system.</p>
+        </div>
+        <div class="status">
+            <span class="dot"></span> System Operational
+        </div>
+    </header>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>Total Students</p>
+            <h2>{{ total }}</h2>
+            <span>Registered students</span>
+        </div>
+
+        <div class="card">
+            <p>Departments</p>
+            <h2>{{ departments }}</h2>
+            <span>Academic departments</span>
+        </div>
+
+        <div class="card">
+            <p>Application</p>
+            <h2 class="healthy">Healthy</h2>
+            <span>Application status</span>
+        </div>
+
+    </section>
+
+    <section class="panel" id="register">
+        <h2>Register New Student</h2>
+
+        <form action="/add" method="POST" class="student-form">
+
+            <input type="text" name="name"
+                   placeholder="Student Name" required>
+
+            <input type="text" name="usn"
+                   placeholder="USN" required>
+
+            <select name="department" required>
+                <option value="">Select Department</option>
+                <option value="CSE">Computer Science</option>
+                <option value="ISE">Information Science</option>
+                <option value="ECE">Electronics</option>
+                <option value="ME">Mechanical</option>
+            </select>
+
+            <button type="submit">+ Add Student</button>
+
+        </form>
+    </section>
+
+    <section class="panel" id="students">
+
+        <div class="table-header">
+            <h2>Student Directory</h2>
+
+            <form action="/" method="GET">
+                <input type="text" name="search"
+                       placeholder="Search students..."
+                       value="{{ search }}">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>USN</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student[1] }}</td>
+                        <td>{{ student[0] }}</td>
+                        <td>{{ student[2] }}</td>
+                        <td>
+                            <form action="/delete/{{ student[1] }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Delete this student?')">
+                                <button class="delete-btn">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No students found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        CampusPulse © 2026 | Powered by Flask & DevOps
+    </footer>
+
+</main>
+
+</body>
+</html>
